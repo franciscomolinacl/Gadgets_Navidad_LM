@@ -753,3 +753,25 @@ mal (salta a otra parte). Hay que medir la señal de salida:
   commits) y el respaldo `gadgets-navidenos-backup-2026-12-07.tar.gz` se borró.
 - Se eliminó `src-tauri/target/` (~5,9 GB) para liberar espacio; se regenera
   al compilar.
+
+---
+
+## 2.0.2: skip_taskbar no funciona en Wayland nativo (2026-12-16)
+
+- Síntoma: en Plasma/Wayland (Fedora KDE) los gadgets y el panel seguían
+  apareciendo agrupados en la barra de tareas aun con `skip_taskbar(true)` y
+  `set_skip_taskbar(true)` tras crear la ventana.
+- Causa: `tao` implementa `set_skip_taskbar` con
+  `gtk_window_set_skip_taskbar_hint` + `set_skip_pager_hint`, que son hints
+  **solo de X11**. En Wayland nativo GTK los ignora y KWin agrupa las ventanas
+  por `app_id`.
+- Verificación: con `GDK_BACKEND=x11` (XWayland, presente en la sesión de
+  Plasma) `xprop` muestra `_NET_WM_STATE_SKIP_TASKBAR` y
+  `_NET_WM_STATE_SKIP_PAGER` en gadgets y panel.
+- Fix: en `main()`, si `WAYLAND_DISPLAY` y `DISPLAY` están definidos y el
+  usuario no fijó `GDK_BACKEND`, se exporta `GDK_BACKEND=x11` antes de
+  inicializar Tauri/GTK.
+- Se recompiló el AppImage 2.0.2 en un contenedor Podman Ubuntu 22.04
+  (rootless) replicando el CI, porque el host no tiene las librerías `-devel`.
+  Con 3,8 GB de RAM hay que usar `CARGO_BUILD_JOBS=1` para evitar OOM (SIGKILL
+  al compilar `gtk`).

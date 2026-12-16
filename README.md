@@ -37,8 +37,8 @@ distro:
 ### AppImage (portable, cualquier distro)
 
 ```bash
-chmod +x "Gadgets Navideños_2.0.1_amd64.AppImage"
-./"Gadgets Navideños_2.0.1_amd64.AppImage"
+chmod +x "Gadgets Navideños_2.0.2_amd64.AppImage"
+./"Gadgets Navideños_2.0.2_amd64.AppImage"
 ```
 
 Trae GStreamer y las librerías multimedia incluidas, así que funciona sin
@@ -71,15 +71,17 @@ El paquete queda en `src-tauri/target/release/bundle/rpm/` y se instala con
 `sudo dnf install ./<paquete>.rpm`.
 
 > En **KDE Plasma** (Fedora KDE Spin) la app funciona como aplicación de
-> escritorio con icono de bandeja; los gadgets y el panel no deberían aparecer
-> en la barra de tareas. Si usas sesión Wayland y notas algún detalle de
-> posicionamiento/primer plano, inicia sesión en X11 como alternativa mientras
-> se termina de pulir el soporte Wayland.
+> escritorio con icono de bandeja; los gadgets y el panel no aparecen en la
+> barra de tareas. En una sesión **Wayland con XWayland** la app usa
+> automáticamente el backend X11 porque los hints de «ocultar de la barra de
+> tareas» solo existen en X11 (se puede sobrescribir definiendo `GDK_BACKEND`).
+> Si notas algún detalle de posicionamiento/primer plano, inicia sesión en X11
+> como alternativa mientras se termina de pulir el soporte Wayland.
 
 ### Debian / Ubuntu (.deb)
 
 ```bash
-sudo apt install ./"Gadgets Navideños_2.0.1_amd64.deb"
+sudo apt install ./"Gadgets Navideños_2.0.2_amd64.deb"
 ```
 
 Instala el binario y un lanzador en el menú. Requiere las dependencias del
