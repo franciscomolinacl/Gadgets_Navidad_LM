@@ -918,6 +918,18 @@ fn build_tray_app(app: &App) -> tauri::Result<Menu<tauri::Wry>> {
 }
 
 fn main() {
+    // En Wayland nativo GTK ignora set_skip_taskbar_hint (los hints de
+    // skip-taskbar/skip-pager son de X11): en Plasma/Wayland los gadgets y el
+    // panel igual aparecen agrupados en la barra de tareas. Si hay XWayland
+    // disponible (DISPLAY definido) usamos el backend X11, donde los hints si
+    // se respetan. Se respeta GDK_BACKEND si el usuario lo fijo a mano.
+    if std::env::var_os("GDK_BACKEND").is_none()
+        && std::env::var_os("WAYLAND_DISPLAY").is_some()
+        && std::env::var_os("DISPLAY").is_some()
+    {
+        std::env::set_var("GDK_BACKEND", "x11");
+    }
+
     tauri::Builder::default()
         .setup(|app| {
             config::ensure_user_gadget_configs();
