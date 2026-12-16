@@ -37,8 +37,8 @@ distro:
 ### AppImage (portable, cualquier distro)
 
 ```bash
-chmod +x "Gadgets Navideños_2.0.0_amd64.AppImage"
-./"Gadgets Navideños_2.0.0_amd64.AppImage"
+chmod +x "Gadgets Navideños_2.0.1_amd64.AppImage"
+./"Gadgets Navideños_2.0.1_amd64.AppImage"
 ```
 
 Trae GStreamer y las librerías multimedia incluidas, así que funciona sin
@@ -79,7 +79,7 @@ El paquete queda en `src-tauri/target/release/bundle/rpm/` y se instala con
 ### Debian / Ubuntu (.deb)
 
 ```bash
-sudo apt install ./"Gadgets Navideños_2.0.0_amd64.deb"
+sudo apt install ./"Gadgets Navideños_2.0.1_amd64.deb"
 ```
 
 Instala el binario y un lanzador en el menú. Requiere las dependencias del
