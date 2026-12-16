@@ -733,5 +733,23 @@ mal (salta a otra parte). Hay que medir la señal de salida:
 - Workflow `.github/workflows/build.yml`: ubuntu-22.04, Rust stable,
   `cargo install tauri-cli`, `cargo tauri build --bundles appimage,deb`,
   `softprops/action-gh-release` (draft) en tags `v*`.
-- Screenshots para el README no capturados: mover ventanas en la VM (escala 2)
-  cuelga la app ("no responde"). Pendiente hacerlas fuera de la VM o manualmente.
+- Screenshots del README capturados el 2026-10-19 y guardados en
+  `docs/screenshots/` (`.webp`). Mover ventanas en la VM a escala 2 cuelga la
+  app ("no responde"), así que se capturaron con cuidado/por partes.
+
+---
+
+## Cierre 2.0.1 y fin de la migración a Plasma (2026-12-16)
+
+- Release **2.0.1**: fix de `skip_taskbar` en Plasma/Wayland. El hint del
+  builder a veces no se aplica y los gadgets/panel aparecían en la barra de
+  tareas; se reitera `set_skip_taskbar(true)` tras crear la ventana.
+- README: instrucciones para Fedora/RPM y notas de KDE Plasma/Wayland.
+- Versión subida en `Cargo.toml`, `Cargo.lock`, `tauri.conf.json` y nombres de
+  paquete del README.
+- CI (`v2.0.1`) compiló AppImage y `.deb` y creó el release en borrador.
+- **Decisión**: se abandona la migración a Plasma 6 / C2. El proyecto
+  `gadgets-navidenos-plasma` se archivó fuera del árbol de trabajo (no tenía
+  commits) y el respaldo `gadgets-navidenos-backup-2026-12-07.tar.gz` se borró.
+- Se eliminó `src-tauri/target/` (~5,9 GB) para liberar espacio; se regenera
+  al compilar.
