@@ -371,6 +371,9 @@ fn create_gadget(app: &AppHandle, name: &str) -> tauri::Result<()> {
 
     let win = builder.build()?;
     let _ = win.set_ignore_cursor_events(ignore_mouse);
+    // Refuerzo: en algunos entornos (p. ej. Plasma/Wayland) el hint del builder
+    // puede no aplicarse; se reitera tras crear la ventana.
+    let _ = win.set_skip_taskbar(true);
 
     // El raise efectivo lo pide el propio gadget (GADGET_RAISE) cuando su DOM
     // ya cargo: aqui la ventana aun no esta viewable y un set_focus inmediato
@@ -453,6 +456,7 @@ fn create_control_panel(app: &AppHandle) -> tauri::Result<()> {
         .visible(visible)
         .focused(visible)
         .build()?;
+    let _ = win.set_skip_taskbar(true);
 
     let h = app.clone();
     win.on_window_event(move |event| {
