@@ -42,7 +42,39 @@ chmod +x "Gadgets Navideños_2.0.0_amd64.AppImage"
 ```
 
 Trae GStreamer y las librerías multimedia incluidas, así que funciona sin
-instalar nada.
+instalar nada. Es la opción recomendada en **Fedora** y en distros donde no se
+publique un paquete nativo.
+
+### Fedora / RHEL (.rpm / AppImage)
+
+Actualmente los releases oficiales publican **AppImage** y **.deb**. En Fedora,
+usa el AppImage (arriba). Si prefieres compilar un RPM localmente:
+
+```bash
+# dependencias para compilar (Fedora 40+ / Rawhide)
+sudo dnf install -y \
+  webkit2gtk4.1-devel gtk3-devel libappindicator-gtk3-devel librsvg2-devel \
+  patchelf openssl-devel \
+  gstreamer1-devel gstreamer1-plugins-base-devel \
+  gstreamer1-plugins-good gstreamer1-plugins-bad-free gstreamer1-libav
+
+# Rust (si no lo tienes)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source "$HOME/.cargo/env"
+cargo install tauri-cli --version "^2"
+
+cd src-tauri
+cargo tauri build --bundles rpm
+```
+
+El paquete queda en `src-tauri/target/release/bundle/rpm/` y se instala con
+`sudo dnf install ./<paquete>.rpm`.
+
+> En **KDE Plasma** (Fedora KDE Spin) la app funciona como aplicación de
+> escritorio con icono de bandeja; los gadgets y el panel no deberían aparecer
+> en la barra de tareas. Si usas sesión Wayland y notas algún detalle de
+> posicionamiento/primer plano, inicia sesión en X11 como alternativa mientras
+> se termina de pulir el soporte Wayland.
 
 ### Debian / Ubuntu (.deb)
 
@@ -67,8 +99,20 @@ sistema (WebKitGTK 4.1, GStreamer), que `apt` resuelve solo.
 Requisitos (Linux):
 
 - Rust estable y `cargo`
-- Tauri CLI: `cargo install tauri-cli`
-- Dependencias del sistema (Ubuntu/Debian):
+- Tauri CLI: `cargo install tauri-cli --version "^2"`
+
+Dependencias del sistema:
+
+**Fedora**
+
+```bash
+sudo dnf install -y \
+  webkit2gtk4.1-devel gtk3-devel libappindicator-gtk3-devel librsvg2-devel \
+  patchelf openssl-devel \
+  gstreamer1-devel gstreamer1-plugins-base-devel
+```
+
+**Ubuntu / Debian**
 
 ```bash
 sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file \
@@ -87,9 +131,10 @@ Generar los paquetes:
 
 ```bash
 cd src-tauri
-cargo tauri build               # AppImage + deb
+cargo tauri build                       # paquetes por defecto (AppImage + deb)
 cargo tauri build --bundles appimage
 cargo tauri build --bundles deb
+cargo tauri build --bundles rpm         # Fedora/RHEL
 ```
 
 > El AppImage se empaqueta con `bundleMediaFramework: true`, por lo que incluye
